@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ScamLens - AI-Powered Job Safety</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+         ========================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🛡️ ScamLens
+        </div>
+
+        <div class="logo-subtitle">
+            AI-Powered Job Safety
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN CONTAINER
+         ========================================== -->
+
+    <main class="container">
+
+
+        <!-- ======================================
+             HERO SECTION
+             ====================================== -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                🛡️ AI-Powered Protection
+            </div>
+
+            <h1>
+                Is This Job
+                <span>Really Safe?</span>
+            </h1>
+
+            <p>
+                Analyze suspicious job postings,
+                recruiter messages and URLs for
+                potential scam indicators.
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             INPUT CARD
+             ====================================== -->
+
+        <section class="input-card">
+
+            <textarea
+                id="jobInput"
+                maxlength="5000"
+                placeholder="Paste a job posting, recruiter message or URL here..."
+            ></textarea>
+
+
+            <div class="input-footer">
+
+                <span id="charCount">
+                    0 / 5000 characters
+                </span>
+
+
+                <button
+                    id="analyzeBtn"
+                    type="button"
+                >
+                    🔍 Analyze Job
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FEATURE CARDS
+             ====================================== -->
+
+        <section class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Analysis
+                </h3>
+
+                <p>
+                    Context-aware scam classification
+                    and explanation.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🚩
+                </div>
+
+                <h3>
+                    Scam Patterns
+                </h3>
+
+                <p>
+                    Detect suspicious recruitment
+                    signals and red flags.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🛡️
+                </div>
+
+                <h3>
+                    Safety Advice
+                </h3>
+
+                <p>
+                    Get practical recommendations
+                    before applying.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ANALYSIS RESULTS
+             ====================================== -->
+
+        <section
+            id="analysisResults"
+            class="results-section"
+        >
+
+            <div class="section-title">
+
+                <span>
+                    ANALYSIS COMPLETE
+                </span>
+
+            </div>
+
+
+            <!-- ==================================
+                 JOB RISK ASSESSMENT
+                 ================================== -->
+
+            <div class="result-card">
+
+                <div class="result-card-header">
+
+                    <div>
+
+                        <h2>
+                            Job Risk Assessment
+                        </h2>
+
+                        <p>
+                            Overall recruitment safety score
+                        </p>
+
+                    </div>
+
+                    <div
+                        id="riskIcon"
+                        class="risk-icon"
+                    >
+                        🔴
+                    </div>
+
+                </div>
+
+
+                <div class="risk-result">
+
+                    <span class="risk-label">
+                        Risk Level
+                    </span>
+
+                    <h2 id="riskLevel">
+                        HIGH
+                    </h2>
+
+                    <div class="risk-score">
+
+                        <strong id="riskScore">
+                            0
+                        </strong>
+
+                        <span>
+                            / 100
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     RED FLAGS
+                     ================================== -->
+
+                <div class="red-flags-section">
+
+                    <h3>
+                        🚩 Red Flags
+                    </h3>
+
+                    <ul id="redFlags">
+
+                        <li>
+                            Analysis results will
+                            appear here.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- ==================================
+                     SCAM PATTERN
+                     ================================== -->
+
+                <div class="scam-pattern">
+
+                    <h3>
+                        🧩 Scam Pattern
+                    </h3>
+
+                    <p id="scamPattern">
+                        Waiting for analysis...
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     SAFETY ADVICE
+                     ================================== -->
+
+                <div class="safety-advice">
+
+                    <h3>
+                        🛡️ Safety Advice
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Verify the company through
+                            its official website.
+                        </li>
+
+                        <li>
+                            Never pay money to secure
+                            a job.
+                        </li>
+
+                        <li>
+                            Never share OTP or banking
+                            credentials.
+                        </li>
+
+                        <li>
+                            Verify suspicious recruiter
+                            details.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 AI ANALYSIS
+                 ================================== -->
+
+            <div class="result-card ai-card">
+
+                <div class="ai-title">
+
+                    <div class="ai-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            ARTIFICIAL INTELLIGENCE
+                        </h2>
+
+                        <p>
+                            Context-aware analysis
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI ASSESSMENT -->
+
+                <div class="ai-section">
+
+                    <h3>
+                        🧩 AI Assessment
+                    </h3>
+
+                    <p id="aiAssessment">
+                        Waiting for analysis...
+                    </p>
+
+                </div>
+
+
+                <!-- AI EXPLANATION -->
+
+                <div class="ai-section">
+
+                    <h3>
+                        🔍 AI Explanation
+                    </h3>
+
+                    <p id="aiExplanation">
+                        Waiting for analysis...
+                    </p>
+
+                </div>
+
+
+                <!-- AI RECOMMENDATION -->
+
+                <div class="ai-section">
+
+                    <h3>
+                        🛡️ AI Recommendation
+                    </h3>
+
+                    <p id="aiRecommendation">
+                        Waiting for analysis...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 URL SAFETY
+                 ================================== -->
+
+            <div class="result-card">
+
+                <div class="result-card-header">
+
+                    <div>
+
+                        <h2>
+                            🔗 URL Safety Analysis
+                        </h2>
+
+                        <p>
+                            Detect suspicious links
+                            and domains
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="urlSafety"
+                    class="url-safety"
+                >
+
+                    <p>
+                        No URL analyzed yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 COMPANY VERIFICATION
+                 ================================== -->
+
+            <section
+                id="companyVerification"
+                class="result-card company-verification-card"
+            >
+
+                <div class="verification-header">
+
+                    <div class="verification-icon">
+                        🏢
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Company Verification
+                        </h2>
+
+                        <p>
+                            Independent employer
+                            verification
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="companyVerificationContent"
+                >
+
+                    <div class="verification-placeholder">
+
+                        <div>
+                            🔎
+                        </div>
+
+                        <h3>
+                            Waiting for company analysis
+                        </h3>
+
+                        <p>
+                            Submit a job posting or
+                            recruiter message containing
+                            a company website.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ANALYSIS DASHBOARD
+                 ================================== -->
+
+            <section
+                id="dashboard"
+                class="dashboard-section"
+            >
+
+                <div class="dashboard-header">
+
+                    <div>
+
+                        <h2>
+                            📊 Analysis Dashboard
+                        </h2>
+
+                        <p>
+                            Review your recent job
+                            safety analyses.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="clearHistoryBtn"
+                        class="secondary-btn"
+                        type="button"
+                    >
+                        🗑️ Clear History
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            📋
+                        </div>
+
+                        <span>
+                            Total Analyses
+                        </span>
+
+                        <strong id="totalAnalyses">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card high-stat">
+
+                        <div class="stat-icon">
+                            🔴
+                        </div>
+
+                        <span>
+                            High Risk
+                        </span>
+
+                        <strong id="highRisk">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card medium-stat">
+
+                        <div class="stat-icon">
+                            🟡
+                        </div>
+
+                        <span>
+                            Medium Risk
+                        </span>
+
+                        <strong id="mediumRisk">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-card low-stat">
+
+                        <div class="stat-icon">
+                            🟢
+                        </div>
+
+                        <span>
+                            Low Risk
+                        </span>
+
+                        <strong id="lowRisk">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RISK DISTRIBUTION -->
+
+                <div class="distribution-card">
+
+                    <h3>
+                        Risk Distribution
+                    </h3>
+
+
+                    <div class="distribution-row">
+
+                        <span>
+                            🔴 High
+                        </span>
+
+                        <strong id="distributionHigh">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="distribution-row">
+
+                        <span>
+                            🟡 Medium
+                        </span>
+
+                        <strong id="distributionMedium">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="distribution-row">
+
+                        <span>
+                            🟢 Low
+                        </span>
+
+                        <strong id="distributionLow">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT HISTORY -->
+
+                <div class="history-section">
+
+                    <div class="history-header">
+
+                        <h3>
+                            🕘 Recent Analyses
+                        </h3>
+
+                        <button
+                            id="viewHistoryBtn"
+                            class="secondary-btn"
+                            type="button"
+                        >
+                            View Full History
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="historyList"
+                        class="history-list"
+                    >
+
+                        <div class="history-empty">
+
+                            <p>
+                                Loading analysis history...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+        <!-- ======================================
+             HOW IT WORKS
+             ====================================== -->
+
+        <section class="how-it-works">
+
+            <div class="section-heading">
+
+                <span>
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    Protect Yourself Before You Apply
+                </h2>
+
+            </div>
+
+
+            <div class="steps">
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <div class="step-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        Paste
+                    </h3>
+
+                    <p>
+                        Paste a job posting,
+                        recruiter message or URL.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div class="step-icon">
+                        🔍
+                    </div>
+
+                    <h3>
+                        Analyze
+                    </h3>
+
+                    <p>
+                        Rule-based detection and
+                        intelligent analysis identify
+                        suspicious signals.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <div class="step-icon">
+                        🛡️
+                    </div>
+
+                    <h3>
+                        Protect
+                    </h3>
+
+                    <p>
+                        Get risk insights and
+                        practical safety recommendations.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ABOUT SECTION
+             ====================================== -->
+
+        <section class="about-section">
+
+            <div class="about-icon">
+                🛡️
+            </div>
+
+            <div>
+
+                <span>
+                    ABOUT SCAMLENS
+                </span>
+
+                <h2>
+                    Smarter Job Safety
+                </h2>
+
+                <p>
+                    ScamLens combines rule-based detection,
+                    artificial intelligence and
+                    database-backed analysis to help
+                    job seekers identify potentially
+                    suspicious recruitment activity.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            🛡️ ScamLens
+        </div>
+
+        <p>
+            AI-Powered Job Safety & Recruitment
+            Scam Detection
+        </p>
+
+        <p class="copyright">
+            © 2026 ScamLens. Built for safer job searching.
+        </p>
+
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
